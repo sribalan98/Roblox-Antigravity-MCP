@@ -2,7 +2,7 @@
 
 
 a = Analysis(
-    ['f:/omni/roblox_mcp_manager.py'],
+    ['roblox_mcp_manager.py'],
     pathex=[],
     binaries=[],
     datas=[],
