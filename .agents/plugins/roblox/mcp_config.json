@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "roblox_studio": {
+      "command": "python",
+      "args": [
+        "f:\\omni\\roblox_mcp_proxy.py"
+      ]
+    }
+  }
+}
+// paste this code in C:\Users\<username>\.gemini\config\mcp_config.json
