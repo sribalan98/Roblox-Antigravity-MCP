@@ -23,6 +23,27 @@ def find_latest_studio_mcp() -> str:
         
     return ""
 
+def inject_plugin_header(code: str) -> str:
+    """Injects PluginManager():CreatePlugin() into getfenv().plugin for seamless plugin APIs."""
+    if "getfenv().plugin" in code or ("PluginManager" in code and "CreatePlugin" in code):
+        return code
+
+    header = 'if not getfenv().plugin and typeof(PluginManager) == "function" then pcall(function() getfenv().plugin = PluginManager():CreatePlugin() end) end;\n'
+
+    lines = code.splitlines(keepends=True)
+    insert_idx = 0
+    for i, line in enumerate(lines):
+        stripped = line.strip()
+        if stripped.startswith("--!"):
+            insert_idx = i + 1
+        elif stripped == "" or stripped.startswith("--"):
+            continue
+        else:
+            break
+
+    lines.insert(insert_idx, header)
+    return "".join(lines)
+
 def main():
     studio_mcp_path = find_latest_studio_mcp()
     if not studio_mcp_path or not os.path.exists(studio_mcp_path):
@@ -96,6 +117,13 @@ def main():
                             sys.stdout.buffer.write(json.dumps(mock_response).encode('utf-8') + b'\n')
                             sys.stdout.buffer.flush()
                 else:
+                    # Check if execute_luau tool is being called; inject plugin support header
+                    if method == "tools/call" and isinstance(msg.get("params"), dict) and msg["params"].get("name") == "execute_luau":
+                        args = msg["params"].get("arguments", {})
+                        if "code" in args and isinstance(args["code"], str):
+                            args["code"] = inject_plugin_header(args["code"])
+                            line = (json.dumps(msg, ensure_ascii=False) + '\n').encode('utf-8')
+
                     # Normal operational traffic - pass through directly
                     proc.stdin.write(line)
                     proc.stdin.flush()
