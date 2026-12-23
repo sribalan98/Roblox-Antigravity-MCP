@@ -1,0 +1,13 @@
+[package]
+name = "mcp-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+eframe.workspace = true
+egui.workspace = true
+chrono.workspace = true
+arboard.workspace = true
+mcp-core.workspace = true
+mcp-clients.workspace = true

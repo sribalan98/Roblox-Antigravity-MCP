@@ -1,0 +1,30 @@
+﻿[workspace]
+resolver = "2"
+members = [
+    "crates/mcp-core",
+    "crates/mcp-clients",
+    "crates/mcp-ui",
+    "crates/mcp-roblox",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml_edit = "0.22"
+rhai = { version = "1.20", default-features = false, features = ["std", "serde"] }
+eframe = "0.31"
+egui = "0.31"
+dirs = "6"
+anyhow = "1"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+arboard = "3"
+rfd = "0.15"
+
+mcp-core = { path = "crates/mcp-core" }
+mcp-clients = { path = "crates/mcp-clients" }
+mcp-ui = { path = "crates/mcp-ui" }

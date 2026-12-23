@@ -1,0 +1,19 @@
+[package]
+name = "mcp-roblox"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "RobloxMCPManager"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+serde_json.workspace = true
+egui.workspace = true
+eframe.workspace = true
+rfd.workspace = true
+mcp-core.workspace = true
+mcp-clients.workspace = true
+mcp-ui.workspace = true
