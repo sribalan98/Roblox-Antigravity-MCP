@@ -36,4 +36,4 @@ RobloxMCPManager.exe --deactivate   # Remove from all AI clients
 
 ## Source Code
 
-Built from the shared Cargo workspace (`mcp-suite-rs/crates/mcp-roblox` + `mcp-core`, `mcp-clients`, `mcp-ui`).
+Self-contained Cargo workspace inside this repo (`crates/mcp-roblox` + `mcp-core`, `mcp-clients`, `mcp-ui` from [`sribalan98/mcp-lib`](https://github.com/sribalan98/mcp-lib)). Build locally with `cargo build --release`.
