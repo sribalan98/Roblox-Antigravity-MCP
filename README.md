@@ -1,48 +1,39 @@
-# Roblox-Antigravity-MCP
+# Roblox Studio MCP Manager (Rust)
 
-Standalone desktop manager and MCP bridge connecting **Google Antigravity** to **Roblox Studio** via the Model Context Protocol (MCP).
+Standalone native **Rust (`eframe`/`egui`)** desktop manager and universal MCP proxy connecting **Roblox Studio** (`StudioMCP.exe`) to all major AI clients — with **Standard MCP**, **Code Mode (Rhai)**, and **Hybrid** modes.
 
-## Overview
+## Features
 
-`Roblox-Antigravity-MCP` provides a lightweight Tkinter GUI manager (`roblox_mcp_manager.py`) and an in-memory MCP proxy so you can activate, monitor, and manage the Roblox Studio MCP server entry in your Antigravity configuration (`~/.gemini/config/mcp_config.json`).
-
-## Project Structure
-
-| File / Directory | Purpose |
-|---|---|
-| `roblox_mcp_manager.py` | Tkinter desktop manager that activates/deactivates the bridge and updates `~/.gemini/config/mcp_config.json` |
-| `roblox_mcp_proxy.py` | Standalone MCP proxy script |
-| `launch_roblox_mcp.bat` | Launches `roblox_mcp_manager.py` in the background using `pythonw` |
-| `build_roblox_mcp.bat` | Checks Python/PyInstaller and builds `RobloxMCPManager.exe` |
-| `RobloxMCPManager.spec` | PyInstaller build specification |
-| `plugin exposed to mcp/` | Roblox Studio plugin resources exposed to the MCP bridge |
+- **Single Zero-Dependency Executable (`RobloxMCPManager.exe`)**: Native dark `eframe`/`egui` GUI (~11.3 MB), no Python required.
+- **Dynamic `StudioMCP.exe` Discovery**: Automatically finds the newest `StudioMCP.exe` in `%LOCALAPPDATA%\Roblox\Versions\*`.
+- **Initialize-Order Guard**: Answers pre-`initialize` probes cleanly and forwards non-JSON Studio output to stderr.
+- **Triple Protocol Mode**:
+  - **Standard MCP (`--server`, default)**: Transparent guarded stdio proxy to `StudioMCP.exe`.
+  - **Code Mode (`--code-mode`)**: Compact `search_tools`, `get_tool_schema`, and `execute` (Rhai sandbox) wrapping Roblox Studio tools.
+  - **Hybrid (`--hybrid`)**: Both direct tools and Rhai Code Mode meta-tools.
+- **Universal AI Client Support** (one-click Activate / Remove, auto `.bak` backup):
+  - Google Antigravity / Antigravity IDE (`~/.gemini/config/mcp_config.json`)
+  - Claude Code (`~/.claude.json`) & Claude Desktop (`%APPDATA%\Claude\claude_desktop_config.json`)
+  - OpenAI Codex CLI (`~/.codex/config.toml`)
+  - Cursor (`~/.cursor/mcp.json`), Windsurf (`~/.codeium/windsurf/mcp_config.json`)
+  - VS Code Copilot (`%APPDATA%\Code\User\mcp.json`), Cline (VS Code globalStorage)
+  - One-click **Copy JSON** / **Copy TOML** snippets for any other client.
 
 ## Quick Start
 
-### Option 1: Standalone Executable (Windows)
-1. Download **`RobloxMCPManager.exe`** from the [Releases](https://github.com/sribalan98/Roblox-Antigravity-MCP/releases) page.
-2. Run `RobloxMCPManager.exe` and click to activate the bridge.
-3. The manager automatically writes the `roblox_studio` server entry to:
-   ```text
-   %USERPROFILE%\.gemini\config\mcp_config.json
-   ```
-4. Ensure Python is available on `PATH` when the MCP server runs through `mcp_config.json`.
+1. Download **`RobloxMCPManager.exe`** from [Releases](https://github.com/sribalan98/Roblox-Antigravity-MCP/releases).
+2. Launch `RobloxMCPManager.exe`, confirm `STUDIOMCP FOUND`, and activate your AI client(s).
 
-### Option 2: Run from Source
-```bat
-launch_roblox_mcp.bat
-```
-Or run directly with Python:
-```powershell
-python roblox_mcp_manager.py
+## CLI Flags
+
+```text
+RobloxMCPManager.exe --server       # Guarded Standard MCP proxy (stdio)
+RobloxMCPManager.exe --code-mode    # Rhai Code Mode proxy (stdio)
+RobloxMCPManager.exe --hybrid       # Hybrid MCP + Rhai Code Mode (stdio)
+RobloxMCPManager.exe --activate     # Register across detected AI clients
+RobloxMCPManager.exe --deactivate   # Remove from all AI clients
 ```
 
-## Building from Source
+## Source Code
 
-Requires Python 3 installed and added to `PATH`.
-
-```bat
-build_roblox_mcp.bat
-```
-
-The script installs PyInstaller if missing, runs `RobloxMCPManager.spec`, outputs `dist\RobloxMCPManager.exe`, and copies it to the project root directory.
+Built from the shared Cargo workspace (`mcp-suite-rs/crates/mcp-roblox` + `mcp-core`, `mcp-clients`, `mcp-ui`).
